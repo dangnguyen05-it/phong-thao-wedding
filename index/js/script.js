@@ -1,4 +1,11 @@
 /* =========================
+   GOOGLE SHEETS RSVP
+========================= */
+
+const GOOGLE_SHEETS_URL =
+    "https://script.google.com/macros/s/AKfycbyqCbxHZYGNdbNqANj3Sf0q6OLnSL8owcnxWRgmFU9eA9yCerhQI364K_2UzBPVm1wnUQ/exec";
+
+/* =========================
    MỞ THIỆP
 ========================= */
 
@@ -366,11 +373,17 @@ function renderWishes() {
 
 renderWishes();
 
+
+
 /* =====================================
-   GỬI LỜI CHÚC
+   GỬI LỜI CHÚC & RSVP LÊN GOOGLE SHEETS
 ===================================== */
 
-function sendWish() {
+async function sendWish(event) {
+
+    if (event) {
+        event.preventDefault();
+    }
 
     const name =
         document.getElementById("guestNameInput").value.trim();
@@ -384,102 +397,111 @@ function sendWish() {
     const companion =
         document.getElementById("companion").value;
 
-    const guestOf =
-        document.getElementById("guestOf").value;
+    // Kiểm tra thông tin
 
-
-    // Kiểm tra tên
     if (!name) {
-
         alert("Bạn vui lòng nhập tên nhé ❤️");
-
         return;
-
     }
 
-
-    // Kiểm tra lời chúc
     if (!message) {
-
         alert("Bạn hãy để lại một lời chúc cho cô dâu chú rể nhé 💌");
-
         return;
-
     }
 
-
-    // Kiểm tra tham dự
     if (!attendance) {
-
         alert("Bạn vui lòng xác nhận có tham dự hay không nhé.");
-
         return;
-
     }
 
+    // Chuẩn bị dữ liệu gửi lên Google Sheets
 
-    // Tạo lời chúc mới
-    const wishCard =
-        document.createElement("div");
+    const data = new URLSearchParams();
 
-    wishCard.className = "wish-card";
+    data.append("name", name);
+    data.append("attendance", attendance);
+    data.append("guests", companion || "1");
+    data.append("message", message);
 
+    // Gửi dữ liệu
 
-    // Thời gian
-    const now = new Date();
+    const submitButton =
+        document.querySelector(".send-wishes-btn");
 
-    const time =
-        now.toLocaleDateString("vi-VN")
-        + " "
-        + now.toLocaleTimeString(
-            "vi-VN",
-            {
-                hour: "2-digit",
-                minute: "2-digit"
-            }
+    if (submitButton) {
+        submitButton.disabled = true;
+    }
+
+    try {
+
+        await fetch(GOOGLE_SHEETS_URL, {
+            method: "POST",
+            mode: "no-cors",
+            body: data
+        });
+
+        // Hiển thị lời chúc trên website
+
+        const container =
+            document.getElementById("wishListContainer");
+
+        if (container) {
+
+            const wishCard =
+                document.createElement("div");
+
+            wishCard.className = "wish-card";
+
+            const title =
+                document.createElement("h4");
+
+            title.textContent = name;
+
+            const time =
+                document.createElement("span");
+
+            time.className = "wish-time";
+
+            time.textContent =
+                new Date().toLocaleString("vi-VN");
+
+            const content =
+                document.createElement("p");
+
+            content.textContent = message;
+
+            wishCard.appendChild(title);
+            wishCard.appendChild(time);
+            wishCard.appendChild(content);
+
+            container.prepend(wishCard);
+        }
+
+        alert(
+            "Cảm ơn bạn đã gửi lời chúc và xác nhận tham dự ❤️"
         );
 
+        // Xóa dữ liệu sau khi gửi
 
-    wishCard.innerHTML = `
+        document.getElementById("rsvpForm").reset();
 
-        <h4>${escapeHTML(name)}</h4>
+    } catch (error) {
 
-        <span class="wish-time">
-            ${time}
-        </span>
+        console.error("Lỗi gửi RSVP:", error);
 
-        <p>
-            ${escapeHTML(message)}
-        </p>
+        alert(
+            "Chưa gửi được xác nhận. Bạn vui lòng thử lại nhé!"
+        );
 
-    `;
+    } finally {
 
+        if (submitButton) {
+            submitButton.disabled = false;
+        }
 
-    // Thêm vào danh sách
-    const container =
-        document.getElementById("wishListContainer");
-
-    container.prepend(wishCard);
-
-
-    // Thông báo
-    alert(
-        "Cảm ơn bạn đã gửi lời chúc và xác nhận tham dự ❤️"
-    );
-
-
-    // Xóa form
-    document.getElementById("guestNameInput").value = "";
-
-    document.getElementById("guestMessage").value = "";
-
-    document.getElementById("attendance").value = "";
-
-    document.getElementById("companion").value = "";
-
-    document.getElementById("guestOf").value = "";
-
+    }
 }
+
 
 
 /* =====================================
