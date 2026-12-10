@@ -518,7 +518,7 @@ img {
             rgba(30,25,20,.10),
             rgba(30,25,20,.48)
         ),
-        url("../images/Đại diện.jpg")
+        url("../images/Đại diện.JPG")
         center center / cover no-repeat;
 }
 
@@ -1517,7 +1517,7 @@ section h2 {
     width: 100%;
     height: 380px;
 
-    background-image: url("../images/lời cảm ơn.jpg");
+    background-image: url("../images/lời cảm ơn.JPG");
     background-size: cover;
     background-position: center 40%;
     background-repeat: no-repeat;
