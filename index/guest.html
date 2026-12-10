@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tạo link thiệp cưới</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            background: #e9e5df;
+            font-family: Arial, sans-serif;
+            color: #6d5c43;
+        }
+
+        .box {
+            width: 100%;
+            max-width: 430px;
+            padding: 35px 25px;
+            background: #f7f4ef;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0,0,0,.12);
+        }
+
+        h1 {
+            margin: 0 0 10px;
+            font-family: Georgia, serif;
+            font-size: 30px;
+            font-weight: normal;
+        }
+
+        .subtitle {
+            margin-bottom: 30px;
+            color: #9a8967;
+            font-size: 13px;
+        }
+
+        input {
+            width: 100%;
+            padding: 15px 18px;
+            border: 1px solid #b19d77;
+            border-radius: 30px;
+            outline: none;
+            background: white;
+            color: #6d5c43;
+            font-size: 15px;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 15px;
+            padding: 15px;
+            border: none;
+            border-radius: 30px;
+            background: #8d7d5c;
+            color: white;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        button:hover {
+            background: #6f6045;
+        }
+
+        #result {
+            display: none;
+            margin-top: 25px;
+        }
+
+        #link {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #c4b79e;
+            background: white;
+            word-break: break-all;
+            font-size: 13px;
+            text-align: left;
+        }
+
+        .copy {
+            margin-top: 10px;
+        }
+
+        .open {
+            display: block;
+            margin-top: 15px;
+            color: #8d7d5c;
+            text-decoration: none;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="box">
+
+    <h1>Tạo link thiệp cưới</h1>
+
+    <p class="subtitle">
+        Nhập tên khách để tạo link riêng
+    </p>
+
+    <input
+        type="text"
+        id="guestName"
+        placeholder="Ví dụ: Chị Thảo xinh ♡"
+    >
+
+    <button onclick="createLink()">
+        TẠO LINK THIỆP
+    </button>
+
+    <div id="result">
+
+        <div id="link"></div>
+
+        <button class="copy" onclick="copyLink()">
+            COPY LINK
+        </button>
+
+        <a
+            id="openLink"
+            class="open"
+            target="_blank"
+        >
+            Mở thử thiệp →
+        </a>
+
+    </div>
+
+</div>
+
+<script>
+
+function createLink() {
+
+    const name =
+        document.getElementById("guestName")
+        .value
+        .trim();
+
+    if (!name) {
+        alert("Vui lòng nhập tên khách!");
+        return;
+    }
+
+    const baseURL =
+        window.location.origin +
+        window.location.pathname
+            .replace("guest.html", "index.html");
+
+    const link =
+        baseURL +
+        "?name=" +
+        encodeURIComponent(name);
+
+    document.getElementById("link").textContent = link;
+
+    document.getElementById("openLink").href = link;
+
+    document.getElementById("result").style.display = "block";
+}
+
+
+function copyLink() {
+
+    const link =
+        document.getElementById("link").textContent;
+
+    navigator.clipboard.writeText(link);
+
+    alert("Đã copy link!");
+}
+
+</script>
+
+</body>
+</html>

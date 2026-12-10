@@ -1,0 +1,1888 @@
+/* =========================================================
+   RESET
+========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+    overflow-x: hidden;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #e9e5df;
+    color: #333;
+}
+
+button {
+    cursor: pointer;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Great+Vibes&family=Montserrat:wght@400;500&display=swap');
+/* =========================================================
+   KHUNG THIỆP DUY NHẤT
+   Desktop = 448px
+   Mobile = 100%
+========================================================= */
+
+
+/* =====================================================
+   KHAI BÁO TOÀN BỘ FONT CHỮ
+   Thư mục: index/fonts/
+===================================================== */
+
+
+/* 3. Cormorant Garamond Italic */
+@font-face {
+    font-family: 'Cormorant Garamond Local';
+    src: url('../fonts/CormorantGaramond-Italic-VariableFont_wght.ttf') format('truetype');
+    font-weight: 300 700;
+    font-style: italic;
+}
+
+/* 4. Cormorant Garamond */
+@font-face {
+    font-family: 'Cormorant Garamond Local';
+    src: url('../fonts/CormorantGaramond-VariableFont_wght.ttf') format('truetype');
+    font-weight: 300 700;
+    font-style: normal;
+}
+
+
+/* 8. High Spirited */
+@font-face {
+    font-family: 'High Spirited';
+    src: url('../fonts/High Spirited.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+/* 9. MJ Handsta Signature */
+@font-face {
+    font-family: 'MJ Handsta Signature';
+    src: url('../fonts/MJ-HandstaSignatureRegular.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+
+@font-face {
+    font-family: 'Beautique Display';
+    src: url('../fonts/BeautiqueDisplay-Black.otf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+
+#mainContent {
+    width: 100%;
+    max-width: 448px;
+    min-height: 100vh;
+    margin: 0 auto;
+    background: #f7f4ef;
+    overflow-x: hidden;
+    position: relative;
+}
+
+#mainContent > section {
+    width: 100%;
+    max-width: 448px;
+    margin: 0 auto;
+    overflow: hidden;
+}
+
+
+/* =========================================================
+   OPENING
+========================================================= */
+
+/* =========================================================
+   OPENING - THIỆP PHONG BÌ
+========================================================= */
+
+#opening {
+    position: fixed;
+    inset: 0;
+
+    z-index: 9999;
+
+    width: 100%;
+    height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: #f8f7f3;
+
+    overflow: hidden;
+
+    transition:
+        opacity .9s ease,
+        visibility .9s ease;
+}
+
+
+/* KHUNG THIỆP */
+
+.opening-card {
+    position: relative;
+
+    width: min(448px, 100%);
+    height: 100vh;
+
+    min-height: 650px;
+
+    padding: 65px 25px 40px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    text-align: center;
+
+    background:
+      
+        url("../images/nenlili.jpg")
+        center / cover no-repeat;
+
+    overflow: hidden;
+}
+
+
+
+/* DÒNG TRÊN */
+.opening-title {
+    font-family: Georgia, serif;
+    font-size: 13px;
+    letter-spacing: 1.5px;
+    color: #ece7e2;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+
+/* TÊN KHÁCH */
+.opening-name {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 30px;
+    font-style: italic;
+    font-weight: normal;
+    line-height: 1.2;
+    color: #ece7e2;
+    white-space: nowrap;
+    max-width: 100%;
+    text-align: center;
+}
+
+
+/* ĐƯỜNG KẺ DƯỚI TÊN */
+.opening-line {
+    display: block;
+    width: 350px;
+    max-width: 85%;
+    height: 1px;
+    margin: 8px auto 0;
+    background-color: #ece7e2;
+    border: none;
+    opacity: 1;
+}
+
+
+/* KHU VỰC PHONG BÌ */
+.envelope-wrap {
+    position: relative;
+
+    width: 100%;
+    max-width: 440px;
+
+    margin: 85px auto 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+/* PHONG BÌ */
+.envelope-img {
+    display: block;
+    width: 100%;
+    max-width: 500px;
+    height: auto;
+    object-fit: contain;
+
+    filter: drop-shadow(
+        0 18px 18px rgba(80,60,40,.12)
+    );
+}
+
+
+
+/* CON DẤU */
+
+.seal-button {
+    position: absolute;
+
+    left: 50%;
+    top: 60%;
+
+    transform: translate(-50%, -50%);
+
+    width: 62px;
+    height: 62px;
+
+    border: none;
+
+    border-radius: 50%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+     background:
+      
+        url("../images/dausap.png")
+        center / cover no-repeat;
+
+    overflow: hidden;
+
+    color: #fff8ed;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 5px 12px rgba(70,40,20,.25),
+        inset 0 1px 2px rgba(255,255,255,.5);
+
+    animation: sealPulse 1.8s ease-in-out infinite;
+
+    transition:
+        transform .3s ease,
+        box-shadow .3s ease;
+}
+
+
+
+
+
+/* HIỆU ỨNG TO NHỎ */
+
+@keyframes sealPulse {
+
+    0% {
+        transform:
+            translate(-50%, -50%)
+            scale(1);
+    }
+
+    50% {
+        transform:
+            translate(-50%, -50%)
+            scale(1.13);
+    }
+
+    100% {
+        transform:
+            translate(-50%, -50%)
+            scale(1);
+    }
+
+}
+
+
+/* HOVER */
+
+.seal-button:hover {
+    box-shadow:
+        0 8px 22px rgba(70,40,20,.35),
+        inset 0 1px 3px rgba(255,255,255,.6);
+}
+
+
+
+@keyframes hintFade {
+
+    0%,
+    100% {
+        opacity: .45;
+    }
+
+    50% {
+        opacity: 1;
+    }
+
+}
+
+
+/* NGÀY */
+
+.opening-date {
+    margin-top: 80px;
+
+    font-family: Georgia, serif;
+
+    font-size: 28px;
+
+    letter-spacing: 3px;
+
+    color: #ece7e2;
+}
+
+
+/* =========================================================
+   KHI MỞ THIỆP
+========================================================= */
+
+#opening.hidden {
+    opacity: 0;
+
+    visibility: hidden;
+
+    pointer-events: none;
+}
+
+
+/* Hiệu ứng phong bì biến mất */
+
+#opening.hidden .opening-card {
+    animation: openingClose .9s ease forwards;
+}
+
+
+@keyframes openingClose {
+
+    0% {
+        transform: scale(1);
+    }
+
+    100% {
+        transform: scale(1.04);
+    }
+
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 448px) {
+
+    .opening-card {
+        padding-top: 55px;
+    }
+
+    .opening-title {
+        font-size: 12px;
+    }
+
+    .opening-name {
+        font-size: 27px;
+    }
+
+    .opening-line {
+        width: 260px;
+    }
+
+    .envelope-wrap {
+        margin-top: 55px;
+    }
+
+    .envelope-img {
+        width: 95%;
+    }
+
+    .seal-button {
+        width: 58px;
+        height: 58px;
+    }
+
+    .seal-button span {
+        font-size: 25px;
+    }
+
+    .opening-date {
+        margin-top: 70px;
+
+        font-size: 20px;
+    }
+
+}
+
+
+/* =========================================================
+   ĐIỆN THOẠI NHỎ
+========================================================= */
+
+@media (max-width: 360px) {
+
+    .opening-card {
+        padding-top: 45px;
+    }
+
+    .opening-name {
+        font-size: 24px;
+    }
+
+    .envelope-wrap {
+        margin-top: 45px;
+    }
+
+    .seal-button {
+        width: 52px;
+        height: 52px;
+    }
+
+    .seal-button span {
+        font-size: 22px;
+    }
+
+    .opening-date {
+        margin-top: 60px;
+        font-size: 18px;
+    }
+
+}
+/* =========================================================
+   FIX CLICK CON DẤU
+========================================================= */
+
+#opening {
+    pointer-events: auto;
+}
+
+.opening-card {
+    pointer-events: auto;
+}
+
+.envelope-wrap {
+    position: relative;
+    z-index: 10;
+    pointer-events: auto;
+}
+
+.seal-button {
+    position: absolute;
+    z-index: 99999;
+
+    pointer-events: auto;
+
+    cursor: pointer;
+
+    touch-action: manipulation;
+    
+    -webkit-tap-highlight-color: transparent;
+}
+
+
+/* =========================================================
+   HERO
+========================================================= */
+
+
+.hero {
+    width: 100%;
+    height: 100vh;
+    min-height: 650px;
+
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+    color: white;
+
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            rgba(30,25,20,.10),
+            rgba(30,25,20,.48)
+        ),
+        url("../images/Đại diện.jpg")
+        center center / cover no-repeat;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background:
+        linear-gradient(
+            to bottom,
+            rgba(0,0,0,.02),
+            rgba(0,0,0,.30)
+        );
+
+    pointer-events: none;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+
+    width: 90%;
+    max-width: 400px;
+
+    animation: heroAppear 1.8s ease forwards;
+}
+
+.hero-content > p {
+    font-size: 14px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 25px;
+}
+
+.hero-names {
+    font-family: "MJ Handsta Signature", cursive;
+    font-size: 75px;
+    font-weight: normal;
+    line-height: 0.7;
+    text-shadow: 0 3px 20px rgba(0,0,0,.25);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Phong - lệch trái phía trên */
+.hero-names .hero-groom {
+    display: block;
+    font-family: "MJ Handsta Signature", cursive;
+    font-size: 200px;
+    transform: translateX(-40px);
+}
+
+/* Dấu & ở giữa */
+.hero-names .hero-amp {
+    display: block;
+    font-family: "MJ Handsta Signature", cursive;
+    font-size: 120px;
+    margin: 8px 0;
+}
+
+/* Thảo - lệch phải phía dưới */
+.hero-names .hero-bride {
+    display: block;
+    font-family: "MJ Handsta Signature", cursive;
+    font-size: 200px;
+    transform: translateX(40px);
+}
+
+.hero-content > div:last-child {
+    margin-top: 30px;
+    font-size: 15px;
+    letter-spacing: 4px;
+}
+
+@keyframes heroAppear {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* HIỂN THỊ TRÊN ĐIỆN THOẠI */
+@media (max-width: 600px) {
+    .hero {
+        height: 100svh;
+        min-height: 600px;
+        background-position: center center;
+    }
+}
+
+
+
+/* =========================================================
+   SECTION CHUNG
+========================================================= */
+
+section {
+    width: 100%;
+    padding: 70px 20px;
+    text-align: center;
+}
+
+section h2 {
+    max-width: 100%;
+
+    font-family: Georgia, serif;
+    font-size: 34px;
+    font-weight: normal;
+    line-height: 1.2;
+
+    color: #4d4035;
+    margin-bottom: 35px;
+
+    overflow-wrap: break-word;
+}
+
+.subtitle {
+    color: #a98b62;
+    letter-spacing: 4px;
+    font-size: 10px;
+    margin-bottom: 15px;
+}
+
+
+
+
+
+/* =========================================================
+   COUNTDOWN
+========================================================= */
+
+.countdown-section {
+    background: #2e1705;
+    color: #2a1403;
+}
+
+.countdown-section h2 {
+    width: 100%;
+    max-width: 100%;
+
+    padding: 0 5px;
+    margin: 15px auto 30px;
+
+    color: #4d4035;
+
+    font-size: 32px;
+    line-height: 1.2;
+
+    white-space: normal;
+    font-family: 'Beautique Display', serif;
+}
+
+.countdown {
+    width: 100%;
+    max-width: 400px;
+
+    margin: auto;
+
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+}
+
+
+.countdown > div {
+    min-width: 0;
+
+    padding: 15px 5px;
+
+    text-align: center;
+
+    border-right:
+        1px solid rgba(255,255,255,.2);
+}
+
+.countdown > div:last-child {
+    border-right: none;
+}
+
+.countdown strong {
+    display: block;
+
+    font-family: 'Beautique Display', serif;
+    font-size: 38px;
+}
+
+.countdown span {
+    display: block;
+
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+
+/* =========================================================
+   CÔ DÂU & CHÚ RỂ
+========================================================= */
+
+.couple-section {
+    width: 100%;
+    padding: 65px 20px 75px;
+    background: #f7f4ef;
+    text-align: center;
+}
+
+.couple-section h2 {
+    font-family: 'Beautique Display', serif;
+    font-size: 30px;
+    font-weight: normal;
+    color: #4d4035;
+    margin-bottom: 30px;
+}
+
+/* ẢNH CẶP ĐÔI */
+.couple-cover {
+    width: 100%;
+    max-width: 410px;
+    margin: 0 auto 35px;
+    overflow: hidden;
+}
+
+.couple-cover img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+/* THÔNG TIN CÔ DÂU VÀ CHÚ RỂ */
+.couple-info {
+    width: 100%;
+    max-width: 410px;
+    margin: 0 auto;
+
+    display: grid;
+    grid-template-columns: 1fr 1px 1fr;
+    align-items: center;
+    gap: 15px;
+}
+
+.couple-person {
+    text-align: center;
+}
+
+.couple-role {
+    display: block;
+    font-family: 'Beautique Display', serif;
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: #b18b5e;
+    margin-bottom: 10px;
+}
+
+.couple-person h3 {
+    font-family: 'Beautique Display', serif;
+    font-size: 23px;
+    font-weight: normal;
+    color: #4d4035;
+    margin-bottom: 12px;
+}
+
+.couple-person p {
+    font-family: 'Beautique Display', serif;
+    font-size: 12px;
+    line-height: 1.8;
+    color: #777;
+    margin: 0 auto;
+}
+
+.couple-divider {
+    width: 1px;
+    height: 100px;
+    background: #d8c5a9;
+}
+
+
+
+/* =========================================================
+   ALBUM / GALLERY
+========================================================= */
+
+.album {
+    background: white;
+}
+
+.gallery {
+    width: 100%;
+    max-width: 408px;
+    margin: auto;
+
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+}
+
+.gallery img {
+    width: 100%;
+    height: 280px;
+
+    object-fit: contain;
+    object-position: center;
+
+    display: block;
+}
+
+
+
+
+
+/* =========================================================
+   ĐỊA ĐIỂM
+========================================================= */
+@font-face {
+    font-family: "High Spirited";
+    src: url("../fonts/High Spirited.ttf") format("truetype");
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+.wedding-location {
+    width: 100%;
+
+    background-color: #f7f4ed;
+
+    padding: 75px 20px;
+
+    text-align: center;
+
+    color: #907c59;
+
+    overflow: hidden;
+}
+
+.location-inner {
+    width: 100%;
+    max-width: 400px;
+    margin: auto;
+}
+
+.location-title {
+    font-family: 'Beautique Display', serif;
+    font-size: 30px;
+
+    color: #9a865f;
+
+    margin-bottom: 35px;
+}
+
+.families {
+    width: 100%;
+
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 15px;
+
+    margin-bottom: 35px;
+}
+
+.family h4 {
+    font-family: "Time new roman", serif;
+    font-size: 13px;
+
+    margin-bottom: 8px;
+
+    color: #8b7855;
+}
+
+.family p {
+    font-family: 'Beautique Display', serif;
+    font-size: 15px;
+    line-height: 1.7;
+
+    color: #917d5a;
+}
+
+.location-invite {
+    font-family: 'Beautique Display', serif;
+    font-size: 13px;
+    line-height: 1.7;
+
+    margin-bottom: 30px;
+
+    color: #917d5a;
+}
+
+.location-couple {
+    margin-bottom: 30px;
+}
+
+.location-name {
+    font-family: "High Spirited", cursive;
+    font-size: 52px;
+    font-weight: normal;
+    line-height: 1;
+    color: #a28c63;
+    white-space: nowrap;
+}
+.location-heart {
+    font-family: "High Spirited", serif;
+    font-size: 34px;
+
+    margin: 5px 0;
+
+    color: #a28c63;
+}
+
+.wedding-time {
+    margin: 20px 0 35px;
+}
+
+.time strong {
+    font-family: 'Beautique Display', serif;
+    font-size: 15px;
+    font-weight: 400;
+
+    color: #917d5a;
+}
+
+.date {
+    width: 100%;
+    max-width: 390px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    margin: 20px auto 15px;
+}
+
+.date > div {
+    min-width: 0;
+    flex: 1;
+
+    padding: 0 5px;
+
+    border-top: 1px solid #a89470;
+    border-bottom: 1px solid #a89470;
+}
+
+.date span {
+    display: block;
+
+    font-family: 'Beautique Display', serif;
+    font-size: 11px;
+
+    margin: 7px 0 2px;
+
+    color: #917d5a;
+}
+
+.date strong {
+    display: block;
+
+    font-family: 'Beautique Display', serif;
+    font-size: 25px;
+    font-weight: 400;
+
+    margin-bottom: 7px;
+
+    color: #917d5a;
+}
+
+.lunar-date {
+    font-family: 'Beautique Display', serif;
+    font-style: italic;
+    font-size: 14px;
+
+    color: #9d8c6e;
+    margin-top: 15px;
+}
+
+.venue {
+    margin-top: 30px;
+}
+
+.venue > p:first-child {
+    font-family: 'Beautique Display', serif;
+    font-size: 14px;
+
+    margin-bottom: 8px;
+
+    color: #9a8869;
+}
+
+.venue h3 {
+    font-family: 'Beautique Display', serif;
+    font-size: 17px;
+    font-weight: 400;
+
+    margin-bottom: 8px;
+
+    color: #8e7956;
+}
+
+.venue p {
+    font-family:'Beautique Display', serif;
+    font-size: 15px;
+    line-height: 1.6;
+
+    color: #9a896d;
+}
+
+.direction-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: px;
+
+    margin-top: 10px;
+
+    text-decoration: none;
+
+    font-family: 'Beautique Display', serif;
+    font-size: 17px;
+
+    color: #907b57;
+
+
+    transition: .3s;
+}
+/* HIỆU ỨNG NHẤP NHÁY NÚT CHỈ ĐƯỜNG */
+
+.direction-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    animation: directionPulse 1.2s ease-in-out infinite;
+    transform-origin: center;
+}
+
+@keyframes directionPulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.12);
+    }
+}
+
+.direction-btn:hover {
+    color: #675538;
+    transform: translateY(-2px);
+    
+}
+
+.direction-icon {
+    width: 19px;
+    height: 19px;
+    flex-shrink: 0;
+}
+
+
+
+
+/* =========================================================
+   TIMELINE - OUR JOURNEY
+========================================================= */
+
+.timeline-section {
+    position: relative;
+    width: 100%;
+    min-height: 760px;
+    padding: 65px 20px 55px;
+
+    /* Giữ ảnh nền Timeline hiện tại của bạn */
+    background-image:
+        linear-gradient(
+            rgba(25, 22, 18, 0.48),
+            rgba(25, 22, 18, 0.60)
+        ),
+        url("../images/nencuoi.png");
+
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+
+    color: #fff;
+    overflow: hidden;
+}
+
+/* LỚP PHỦ */
+.timeline-overlay {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+        circle at center,
+        transparent 20%,
+        rgba(20, 17, 14, 0.25) 100%
+    );
+    pointer-events: none;
+}
+
+.timeline-content {
+    position: relative;
+    z-index: 2;
+
+    width: 100%;
+    max-width: 410px;
+    margin: auto;
+    text-align: center;
+}
+
+/* TIÊU ĐỀ */
+.timeline-subtitle {
+    font-family: 'Beautique Display', serif;
+    font-size: 9px;
+    letter-spacing: 4px;
+    color: #e8cfaa;
+    margin-bottom: 12px;
+}
+
+.timeline-title {
+    font-family: Georgia, serif;
+    font-size: 43px;
+    font-style: italic;
+    font-weight: normal;
+    color: #fff8ed;
+    margin-bottom: 12px;
+}
+
+.timeline-description {
+    font-family: 'Beautique Display', serif;
+    font-size: 12px;
+    color: #eee1ce;
+    margin-bottom: 45px;
+}
+
+/* KHU VỰC HÀNH TRÌNH */
+.journey-timeline {
+    position: relative;
+    width: 100%;
+    height: 440px;
+}
+
+/* ĐƯỜNG CONG */
+.journey-path {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+}
+
+/* MỖI MỐC */
+.journey-item {
+    position: absolute;
+    width: 100%;
+    display: flex;
+    align-items: center;
+}
+
+/* MỐC 01 */
+.journey-left {
+    top: 75px;
+    left: 0;
+    justify-content: flex-start;
+}
+
+/* MỐC 02 */
+.journey-right {
+    top: 260px;
+    left: 0;
+    justify-content: flex-end;
+}
+
+/* THẺ SỰ KIỆN */
+.journey-card {
+    position: relative;
+    width: 43%;
+    padding: 17px 12px;
+
+    text-align: left;
+
+    background: rgba(247, 241, 230, 0.91);
+    border: 1px solid rgba(224, 197, 153, 0.85);
+    border-radius: 3px;
+
+    color: #594b3c;
+    backdrop-filter: blur(5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* SỐ THỨ TỰ */
+.journey-number {
+    display: block;
+    font-family: Georgia, serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #b18b5e;
+    margin-bottom: 8px;
+}
+
+/* GIỜ */
+.journey-time {
+    display: block;
+    font-family: Georgia, serif;
+    font-size: 29px;
+    color: #8d6943;
+    margin-bottom: 7px;
+}
+
+/* TÊN SỰ KIỆN */
+.journey-card h3 {
+    font-family: 'Beautique Display', serif;
+    font-size: 11px;
+    letter-spacing: 1px;
+    line-height: 1.6;
+    color: #594b3c;
+    margin-bottom: 8px;
+}
+
+/* MÔ TẢ */
+.journey-card p {
+    font-family: 'Beautique Display', serif;
+    font-size: 10px;
+    line-height: 1.7;
+    color: #796b5c;
+    margin: 0;
+}
+
+/* ĐIỂM ĐÁNH DẤU */
+.journey-point {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+
+    width: 15px;
+    height: 15px;
+
+    transform: translate(-50%, -50%);
+    border: 1px solid #f0d5a9;
+    border-radius: 50%;
+
+    background: rgba(224, 197, 153, 0.25);
+    box-shadow: 0 0 15px rgba(238, 207, 159, 0.7);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.journey-point span {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #fff1d7;
+}
+
+/* CHÂN TIMELINE */
+.timeline-footer {
+    font-family: 'Beautique Display', serif;
+    font-size: 9px;
+    letter-spacing: 4px;
+    color: #e8cfaa;
+    margin-top: 15px;
+}
+
+/* HIỂN THỊ TRÊN MÀN HÌNH NHỎ */
+@media (max-width: 380px) {
+
+    .timeline-title {
+        font-size: 37px;
+    }
+
+    .journey-card {
+        width: 44%;
+        padding: 13px 9px;
+    }
+
+    .journey-time {
+        font-size: 25px;
+    }
+
+    .journey-card p {
+        font-size: 9px;
+    }
+}
+
+
+
+/* =========================================================
+   LỊCH CƯỚI + LỜI MỜI
+========================================================= */
+
+.wedding-calendar {
+    width: 100%;
+    overflow: hidden;
+}
+
+.calendar-image-wrapper {
+    position: relative;
+    width: 100%;
+    line-height: 0;
+}
+
+.wedding-calendar-image {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+
+
+
+
+
+/* =========================================================
+   LỜI CHÚC + RSVP
+========================================================= */
+
+.wishes-rsvp {
+    width: 100%;
+    max-width: 448px;
+
+    padding: 70px 18px;
+
+    margin: 0 auto;
+
+    background: #f7f4ef;
+
+    text-align: center;
+
+    color: #76684f;
+
+    overflow: hidden;
+}
+
+.wishes-header {
+    width: 100%;
+    max-width: 390px;
+
+    margin: 0 auto 40px;
+}
+
+.wishes-header .subtitle {
+    font-size: 10px;
+    letter-spacing: 4px;
+
+    margin-bottom: 15px;
+
+    color: #9a8b6d;
+}
+
+.wishes-header h2 {
+    width: 100%;
+    margin: 0 0 25px;
+
+    font-family: Georgia, serif;
+    font-size: 30px;
+    font-weight: 400;
+    line-height: 1.3;
+
+    color: #76684f;
+
+    letter-spacing: 0 !important;
+    word-spacing: 0 !important;
+
+    white-space: normal;
+    text-align: center;
+}
+
+.heart-divider {
+    margin: 15px 0;
+
+    color: #a08c63;
+    font-size: 15px;
+    letter-spacing: 3px;
+}
+
+.wishes-intro {
+    width: 100%;
+    max-width: 390px;
+
+    margin: 25px auto 0;
+
+    font-family: "Time new roman", serif;
+    font-size: 15px;
+    line-height: 1.8;
+
+    color: #806f54;
+
+    letter-spacing: 0 !important;
+    word-spacing: 0 !important;
+
+    text-align: center;
+}
+
+.wishes-header h2,
+.wishes-header h3,
+.wishes-header p {
+    letter-spacing: 0 !important;
+    word-spacing: 0 !important;
+}
+/* =========================================================
+   FORM
+========================================================= */
+
+.wishes-form {
+    width: 100%;
+    max-width: 390px;
+
+    margin: auto;
+}
+
+.form-group {
+    width: 100%;
+    margin-bottom: 14px;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+    width: 100%;
+
+    padding: 14px 18px;
+
+    border: 1px solid #b19d77;
+    border-radius: 25px;
+
+    background: rgba(255,255,255,.35);
+
+    color: #76684f;
+
+    font-family: "Time new roman", serif;
+    font-size: 15px;
+
+    outline: none;
+
+    transition: .3s;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #9b8d75;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+    border-color: #806d4b;
+    background: rgba(255,255,255,.65);
+}
+
+.form-group textarea {
+    height: 120px;
+
+    resize: vertical;
+
+    border-radius: 25px;
+}
+
+.form-group select {
+    cursor: pointer;
+}
+
+.send-wishes-btn {
+    width: 100%;
+
+    padding: 16px 10px;
+
+    border: none;
+    border-radius: 30px;
+
+    background: #a99a78;
+
+    color: white;
+
+    font-family: Georgia, serif;
+    font-size: 14px;
+    letter-spacing: 1px;
+
+    transition: .3s;
+}
+
+.send-wishes-btn:hover {
+    background: #8d7d5c;
+    transform: translateY(-2px);
+}
+
+
+
+/* THANK YOU SECTION */
+
+.thankyou-section {
+    position: relative;
+
+    width: 100%;
+    height: 380px;
+
+    background-image: url("../images/lời cảm ơn.jpg");
+    background-size: cover;
+    background-position: center 40%;
+    background-repeat: no-repeat;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    overflow: hidden;
+}
+
+/* LỚP PHỦ ẢNH */
+
+.thankyou-overlay {
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        to bottom,
+        rgba(30,20,15,.05),
+        rgba(30,20,15,.25),
+        rgba(20,15,10,.55)
+    );
+}
+
+/* NỘI DUNG */
+
+.thankyou-content {
+    position: relative;
+    z-index: 2;
+
+    width: 88%;
+
+    text-align: center;
+
+    margin-top: 100px;
+}
+
+/* LỜI CẢM ƠN */
+
+.thankyou-message {
+    font-family: "Cormorant Garamond", serif;
+
+    font-size: 14px;
+    line-height: 1.7;
+
+    color: #fff;
+
+    text-shadow: 0 2px 5px rgba(0,0,0,.45);
+
+    margin-bottom: 12px;
+}
+
+/* THANK YOU */
+
+.thankyou-title {
+    font-family: "Cormorant Garamond", serif;
+
+    font-size: 45px;
+    font-weight: normal;
+    font-style: italic;
+
+    color: #fff;
+
+    margin: 0;
+
+    text-shadow: 0 2px 6px rgba(0,0,0,.35);
+}
+
+/* MOBILE */
+
+@media (max-width: 480px) {
+
+    .thankyou-section {
+        height: 360px;
+        background-position: center;
+    }
+
+    .thankyou-content {
+        width: 88%;
+        margin-top: 90px;
+    }
+
+    .thankyou-message {
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+    .thankyou-title {
+        font-size: 40px;
+    }
+}
+
+
+
+/* =========================================================
+   MUSIC
+========================================================= */
+
+#musicButton {
+    position: fixed;
+
+    right: 20px;
+    bottom: 20px;
+
+    z-index: 1000;
+
+    width: 50px;
+    height: 50px;
+
+    border: none;
+    border-radius: 50%;
+
+    background: #6d5948;
+
+    color: white;
+
+    font-size: 20px;
+}
+
+
+/* =========================================================
+   KHÔNG CHO BẤT CỨ THỨ GÌ TRÀN NGANG
+========================================================= */
+
+#mainContent,
+#mainContent section,
+#mainContent div,
+#mainContent img,
+#mainContent h1,
+#mainContent h2,
+#mainContent h3,
+#mainContent p,
+#mainContent form,
+#mainContent input,
+#mainContent textarea,
+#mainContent select,
+#mainContent button {
+    max-width: 100%;
+}
+
+#mainContent img {
+    height: auto;
+}
+
+#mainContent {
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+}
+
+
+/* =========================================================
+   DESKTOP
+   LUÔN GIỮ THIỆP DẠNG ĐIỆN THOẠI
+========================================================= */
+
+@media (min-width: 449px) {
+
+    body {
+        background: #e9e5df;
+    }
+
+    #mainContent {
+        width: 448px;
+        max-width: 448px;
+
+        margin: 0 auto;
+
+        box-shadow:
+            0 0 40px rgba(0,0,0,.12);
+    }
+
+    #mainContent > section {
+        width: 448px;
+        max-width: 448px;
+    }
+
+    #mainContent .hero,
+    #mainContent .invitation,
+    #mainContent .countdown-section,
+    #mainContent .couple-section,
+    #mainContent .wedding-location,
+    #mainContent .timeline-section,
+    #mainContent .wedding-calendar,
+    #mainContent .wishes-rsvp {
+        width: 448px;
+        max-width: 448px;
+    }
+}
+
+
+/* =========================================================
+   MÀN HÌNH NHỎ
+========================================================= */
+
+@media (max-width: 448px) {
+
+    body {
+        background: #f7f4ef;
+    }
+
+    #mainContent {
+        width: 100%;
+        max-width: 448px;
+
+        box-shadow: none;
+    }
+
+    .countdown {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .countdown strong {
+        font-size: 32px;
+    }
+
+    .countdown span {
+        font-size: 8px;
+    }
+
+    .couple {
+        gap: 12px;
+    }
+
+    .invitation h3 {
+    font-size: 28px;
+    white-space: nowrap;
+}
+    .person h3 {
+        font-size: 25px;
+    }
+
+    .person-image {
+        max-width: 170px;
+        height: 225px;
+    }
+
+    .location-name {
+        font-size: 42px;
+    }
+
+    .calendar {
+        gap: 13px 2px;
+    }
+
+    .calendar-header h2 {
+        font-size: 44px;
+    }
+}
+
+
+/* =========================================================
+   ĐIỆN THOẠI RẤT NHỎ
+========================================================= */
+
+@media (max-width: 360px) {
+
+    .hero h1,
+    .opening-content h1 {
+        font-size: 62px;
+    }
+
+    .countdown strong {
+        font-size: 28px;
+    }
+
+    .countdown span {
+        font-size: 7px;
+    }
+
+    .location-name {
+        font-size: 36px;
+    }
+
+    .calendar-header h2 {
+        font-size: 40px;
+    }
+
+    .calendar {
+        gap: 11px 1px;
+        font-size: 12px;
+    }
+
+    .wedding-invitation h2 {
+        font-size: 28px;
+    }
+
+    .wishes-header h2 {
+        font-size: 27px;
+    }
+}
+@media (max-width: 448px) {
+
+    .invitation h3 {
+        font-size: 37px;
+    }
+
+    .wedding-invitation h2 {
+        font-size: 32px;
+    }
+
+}
+/* HIỆU ỨNG XUẤT HIỆN TOÀN BỘ THIỆP */
+
+
+/* Hiệu ứng từng dòng chữ và hình ảnh */
+#mainContent .item-reveal {
+    opacity: 0;
+    transform: translateY(22px);
+
+    transition:
+        opacity 0.45s ease,
+        transform 0.45s cubic-bezier(.22, 1, .36, 1);
+}
+
+/* Khi phần tử đi vào màn hình */
+#mainContent .item-reveal.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* =========================================
+   NỀN HẠ LONG CHO TỪNG SECTION
+========================================= */
+
+#mainContent {
+    background: #f8f4ed;
+}
+
+
+#mainContent > section:not(.hero):not(.timeline-section):not(.thankyou-section) {
+    background-image: url("../images/nencuoi.png") !important;
+    background-position: center center;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+/* =========================================================
+   LÀM TỐI RIÊNG PHẦN COUNTDOWN
+========================================================= */
+
+.countdown-section {
+    position: relative;
+    isolation: isolate;
+    background: transparent !important;
+}
+
+/* LỚP PHỦ TỐI */
+.countdown-section::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background: rgba(35, 27, 20, 0.30);
+
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* ĐỔI MÀU CHỮ ĐỂ DỄ ĐỌC */
+.countdown-section h2 {
+    color: #fff8ed;
+}
+
+.countdown-section {
+    color: #fff8ed;
+}
