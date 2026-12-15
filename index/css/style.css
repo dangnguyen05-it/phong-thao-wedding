@@ -159,7 +159,7 @@ img {
 
     background:
       
-        url("../images/nenlili.jpg")
+        url("../images/loaken.png")
         center / cover no-repeat;
 
     overflow: hidden;
@@ -258,7 +258,7 @@ img {
 
      background:
       
-        url("../images/dausap.png")
+        url("../images/daumoi1.png")
         center / cover no-repeat;
 
     overflow: hidden;
@@ -518,7 +518,7 @@ img {
             rgba(30,25,20,.10),
             rgba(30,25,20,.48)
         ),
-        url("../images/Đại diện.JPG")
+        url("../images/Thời gian.JPG")
         center center / cover no-repeat;
 }
 
@@ -551,49 +551,46 @@ img {
     font-size: 14px;
     letter-spacing: 4px;
     text-transform: uppercase;
-    margin-bottom: 25px;
+
+    margin-top: 35px;
+    margin-bottom: 35px;
 }
 
 .hero-names {
     font-family: "MJ Handsta Signature", cursive;
-    font-size: 75px;
+    font-size: 160px;
     font-weight: normal;
     line-height: 0.7;
     text-shadow: 0 3px 20px rgba(0,0,0,.25);
 
     display: flex;
-    flex-direction: column;
+    flex-direction: row;
     align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+    gap: 8px;
 }
 
-/* Phong - lệch trái phía trên */
-.hero-names .hero-groom {
-    display: block;
-    font-family: "MJ Handsta Signature", cursive;
-    font-size: 200px;
-    transform: translateX(-40px);
+.hero-phong,
+.hero-amp,
+.hero-thao {
+    font-family: inherit;
+    font-weight: normal;
+    text-shadow: inherit;
 }
 
-/* Dấu & ở giữa */
-.hero-names .hero-amp {
-    display: block;
-    font-family: "MJ Handsta Signature", cursive;
-    font-size: 120px;
-    margin: 8px 0;
+.hero-amp {
+    font-size: 50px;
+    margin: 0;
 }
 
-/* Thảo - lệch phải phía dưới */
-.hero-names .hero-bride {
-    display: block;
-    font-family: "MJ Handsta Signature", cursive;
-    font-size: 200px;
-    transform: translateX(40px);
-}
+
 
 .hero-content > div:last-child {
-    margin-top: 30px;
     font-size: 15px;
     letter-spacing: 4px;
+
+    margin-top: 0;
 }
 
 @keyframes heroAppear {
@@ -672,7 +669,7 @@ section h2 {
 
     color: #4d4035;
 
-    font-size: 32px;
+    font-size: 23px;
     line-height: 1.2;
 
     white-space: normal;
@@ -802,6 +799,100 @@ section h2 {
 }
 
 
+/* =========================================
+   COUPLE - TEXT TRÊN ẢNH GỘP
+========================================= */
+
+.couple-cover {
+    position: relative;
+
+    width: 100%;
+    max-width: 420px;
+
+    margin: 30px auto 0;
+
+    overflow: hidden;
+}
+
+/* ẢNH GỘP */
+.couple-cover > img {
+    display: block;
+
+    width: 100%;
+    height: auto;
+
+    border: none;
+    border-radius: 0;
+}
+
+/* NỘI DUNG CHUNG */
+.couple-label {
+    position: absolute;
+    z-index: 2;
+
+    width: 34%;
+
+    text-align: center;
+
+    color: #594735;
+}
+
+/* CÔ DÂU - BÊN TRÁI ẢNH TRÊN */
+.bride-label {
+    top: 20%;
+    left: 3%;
+}
+
+/* CHÚ RỂ - BÊN PHẢI ẢNH DƯỚI */
+.groom-label {
+    top: 69%;
+    right: 2%;
+}
+
+/* CHỨC DANH */
+.couple-label .couple-role {
+    display: block;
+
+    font-family: 'Beautique Display', serif;
+    font-size: 9px;
+
+    letter-spacing: 2px;
+
+    color: #a9875b;
+
+    margin-bottom: 9px;
+}
+
+/* TÊN */
+.couple-label h3 {
+    font-family: 'Beautique Display', serif;
+
+    font-size: 23px;
+    font-weight: normal;
+
+    line-height: 1.35;
+
+    color: #594735;
+
+    margin: 0;
+}
+
+
+
+/* ĐIỆN THOẠI NHỎ */
+@media (max-width: 380px) {
+
+    .couple-label .couple-role {
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+
+    .couple-label h3 {
+        font-size: 19px;
+    }
+
+}
+
 
 /* =========================================================
    ALBUM / GALLERY
@@ -896,7 +987,7 @@ section h2 {
 
 .family p {
     font-family: 'Beautique Display', serif;
-    font-size: 15px;
+    font-size: 10px;
     line-height: 1.7;
 
     color: #917d5a;
@@ -918,7 +1009,7 @@ section h2 {
 
 .location-name {
     font-family: "High Spirited", cursive;
-    font-size: 52px;
+    font-size: 71px;
     font-weight: normal;
     line-height: 1;
     color: #a28c63;
@@ -926,7 +1017,7 @@ section h2 {
 }
 .location-heart {
     font-family: "High Spirited", serif;
-    font-size: 34px;
+    font-size: 44px;
 
     margin: 5px 0;
 
@@ -1081,232 +1172,341 @@ section h2 {
 
 
 
+
+
+
+
+
 /* =========================================================
-   TIMELINE - OUR JOURNEY
+   WEDDING TIMELINE - JMII STYLE
+   PHONG & THẢO
 ========================================================= */
 
-.timeline-section {
+.wedding-timeline {
     position: relative;
     width: 100%;
     min-height: 760px;
-    padding: 65px 20px 55px;
+    padding: 45px 20px 35px;
 
-    /* Giữ ảnh nền Timeline hiện tại của bạn */
-    background-image:
-        linear-gradient(
-            rgba(25, 22, 18, 0.48),
-            rgba(25, 22, 18, 0.60)
-        ),
-        url("../images/nencuoi.png");
-
-    background-position: center;
-    background-size: cover;
-    background-repeat: no-repeat;
-
+    background: #080706;
     color: #fff;
+
     overflow: hidden;
 }
 
-/* LỚP PHỦ */
-.timeline-overlay {
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(
-        circle at center,
-        transparent 20%,
-        rgba(20, 17, 14, 0.25) 100%
-    );
-    pointer-events: none;
-}
+/* TIÊU ĐỀ */
 
-.timeline-content {
+/* TIÊU ĐỀ TIMELINE CĂN GIỮA */
+.timeline-heading {
     position: relative;
     z-index: 2;
 
     width: 100%;
-    max-width: 410px;
-    margin: auto;
+    margin: 0 auto 35px;
+    padding: 0;
+
     text-align: center;
 }
 
-/* TIÊU ĐỀ */
-.timeline-subtitle {
+.timeline-heading h2 {
     font-family: 'Beautique Display', serif;
-    font-size: 9px;
-    letter-spacing: 4px;
-    color: #e8cfaa;
-    margin-bottom: 12px;
-}
-
-.timeline-title {
-    font-family: Georgia, serif;
     font-size: 43px;
-    font-style: italic;
     font-weight: normal;
-    color: #fff8ed;
-    margin-bottom: 12px;
-}
-
-.timeline-description {
-    font-family: 'Beautique Display', serif;
-    font-size: 12px;
-    color: #eee1ce;
-    margin-bottom: 45px;
-}
-
-/* KHU VỰC HÀNH TRÌNH */
-.journey-timeline {
-    position: relative;
-    width: 100%;
-    height: 440px;
-}
-
-/* ĐƯỜNG CONG */
-.journey-path {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    overflow: visible;
-    pointer-events: none;
-}
-
-/* MỖI MỐC */
-.journey-item {
-    position: absolute;
-    width: 100%;
-    display: flex;
-    align-items: center;
-}
-
-/* MỐC 01 */
-.journey-left {
-    top: 75px;
-    left: 0;
-    justify-content: flex-start;
-}
-
-/* MỐC 02 */
-.journey-right {
-    top: 260px;
-    left: 0;
-    justify-content: flex-end;
-}
-
-/* THẺ SỰ KIỆN */
-.journey-card {
-    position: relative;
-    width: 43%;
-    padding: 17px 12px;
-
-    text-align: left;
-
-    background: rgba(247, 241, 230, 0.91);
-    border: 1px solid rgba(224, 197, 153, 0.85);
-    border-radius: 3px;
-
-    color: #594b3c;
-    backdrop-filter: blur(5px);
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
-}
-
-/* SỐ THỨ TỰ */
-.journey-number {
-    display: block;
-    font-family: Georgia, serif;
-    font-size: 11px;
-    letter-spacing: 2px;
-    color: #b18b5e;
-    margin-bottom: 8px;
-}
-
-/* GIỜ */
-.journey-time {
-    display: block;
-    font-family: Georgia, serif;
-    font-size: 29px;
-    color: #8d6943;
-    margin-bottom: 7px;
-}
-
-/* TÊN SỰ KIỆN */
-.journey-card h3 {
-    font-family: 'Beautique Display', serif;
-    font-size: 11px;
-    letter-spacing: 1px;
-    line-height: 1.6;
-    color: #594b3c;
-    margin-bottom: 8px;
-}
-
-/* MÔ TẢ */
-.journey-card p {
-    font-family: 'Beautique Display', serif;
-    font-size: 10px;
-    line-height: 1.7;
-    color: #796b5c;
+    font-style: italic;
+    color: #fff;
     margin: 0;
 }
 
-/* ĐIỂM ĐÁNH DẤU */
-.journey-point {
+/* KHU VỰC ẢNH VÀ SỰ KIỆN */
+
+.timeline-layout {
+    position: relative;
+
+    display: grid;
+    grid-template-columns: 48% 52%;
+
+    width: 100%;
+    height: 590px;
+}
+
+/* ẢNH CÔ DÂU CHÚ RỂ */
+
+.timeline-photo {
+    position: relative;
+
+    width: 100%;
+    height: 100%;
+
+    overflow: hidden;
+}
+
+.timeline-photo img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+
+    filter: brightness(0.58);
+}
+
+/* LỚP TỐI TRÊN ẢNH */
+
+.timeline-photo::after {
+    content: "";
+
     position: absolute;
-    left: 50%;
-    top: 50%;
+    inset: 0;
 
-    width: 15px;
-    height: 15px;
+    background: linear-gradient(
+        to right,
+        rgba(0, 0, 0, 0.05),
+        rgba(0, 0, 0, 0.35)
+    );
+}
 
-    transform: translate(-50%, -50%);
-    border: 1px solid #f0d5a9;
-    border-radius: 50%;
+/* KHU VỰC SỰ KIỆN */
 
-    background: rgba(224, 197, 153, 0.25);
-    box-shadow: 0 0 15px rgba(238, 207, 159, 0.7);
+.timeline-events {
+    position: relative;
+    height: 100%;
 
     display: flex;
+    flex-direction: column;
+}
+
+/* ĐƯỜNG KẺ DỌC */
+
+.timeline-line {
+    position: absolute;
+
+    left: 31%;
+    top: 70px;
+
+    width: 1px;
+    height: 185px;
+
+    background: rgba(255, 255, 255, 0.9);
+}
+
+/* TỪNG SỰ KIỆN */
+
+.timeline-event {
+    position: relative;
+
+    display: grid;
+    grid-template-columns: 31% 10px 1fr;
+
     align-items: center;
-    justify-content: center;
+
+    width: 100%;
+    min-height: 115px;
 }
 
-.journey-point span {
-    width: 5px;
-    height: 5px;
+/* VỊ TRÍ SỰ KIỆN */
+
+.event-one {
+    margin-top: 55px;
+}
+
+.event-two {
+    margin-top: 0;
+}
+
+/* BIỂU TƯỢNG */
+
+/* =========================================================
+   TIMELINE - LÀM ICON ĐẬM NÉT HƠN
+========================================================= */
+
+.timeline-icon {
+    color: #fff;
+    opacity: 1;
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.45));
+}
+
+.timeline-icon svg {
+    width: 55px;
+    height: 55px;
+    stroke: #fff;
+    stroke-width: 2.2px;
+    fill: none;
+}
+
+.timeline-icon svg path,
+.timeline-icon svg line,
+.timeline-icon svg circle,
+.timeline-icon svg rect,
+.timeline-icon svg polyline,
+.timeline-icon svg polygon {
+    stroke-width: 2.2px !important;
+    stroke: #fff;
+}
+
+/* CHẤM TRÊN ĐƯỜNG */
+
+.timeline-dot {
+    position: relative;
+    z-index: 2;
+
+    width: 9px;
+    height: 9px;
+
     border-radius: 50%;
-    background: #fff1d7;
+    background: #fff;
+
+    margin-left: -4px;
 }
 
-/* CHÂN TIMELINE */
-.timeline-footer {
-    font-family: 'Beautique Display', serif;
-    font-size: 9px;
-    letter-spacing: 4px;
-    color: #e8cfaa;
-    margin-top: 15px;
+/* THÔNG TIN SỰ KIỆN */
+
+.timeline-info {
+    padding-left: 18px;
+    color: #fff;
 }
 
-/* HIỂN THỊ TRÊN MÀN HÌNH NHỎ */
+.timeline-info h3 {
+    font-family: Georgia, serif;
+    font-size: 20px;
+    font-weight: normal;
+
+    margin: 0 0 5px;
+    color: #fff;
+}
+
+.timeline-info h4 {
+    font-family: Georgia, serif;
+    font-size: 16px;
+    font-weight: normal;
+    line-height: 1.45;
+
+    margin: 0;
+    color: #fff;
+}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
 @media (max-width: 380px) {
 
-    .timeline-title {
-        font-size: 37px;
+    .wedding-timeline {
+        min-height: 700px;
+        padding: 40px 15px 30px;
     }
 
-    .journey-card {
-        width: 44%;
-        padding: 13px 9px;
-    }
-
-    .journey-time {
-        font-size: 25px;
-    }
-
-    .journey-card p {
-        font-size: 9px;
-    }
+ .timeline-heading {
+    width: 100%;
+    margin: 0 auto 25px;
+    padding: 0;
+    text-align: center;
 }
 
+    .timeline-heading h2 {
+        font-size: 36px;
+    }
 
+    .timeline-layout {
+        grid-template-columns: 45% 55%;
+        height: 540px;
+    }
+
+    .timeline-photo img {
+        object-position: center;
+    }
+
+    .timeline-line {
+        left: 29%;
+        top: 65px;
+        height: 175px;
+    }
+
+    .timeline-event {
+        grid-template-columns: 29% 10px 1fr;
+        min-height: 105px;
+    }
+
+    .event-one {
+        margin-top: 50px;
+    }
+
+    .timeline-icon {
+        width: 43px;
+        height: 43px;
+    }
+
+    .timeline-info {
+        padding-left: 12px;
+    }
+
+    .timeline-info h3 {
+        font-size: 17px;
+    }
+
+    .timeline-info h4 {
+        font-size: 12px;
+    }
+}
+/* =========================================================
+   TIMELINE - ẢNH PHỦ TOÀN BỘ SECTION
+========================================================= */
+
+.wedding-timeline {
+    position: relative;
+    width: 100%;
+    min-height: 850px;
+    padding: 55px 18px 40px;
+
+    overflow: hidden;
+
+    /* Ảnh cô dâu chú rể phủ toàn bộ Timeline */
+    background:
+        linear-gradient(
+            rgba(10, 8, 8, 0.58),
+            rgba(10, 8, 8, 0.68)
+        ),
+        url("../images/Đại diện.JPG");
+
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+
+    color: #fff8ed;
+}
+
+/* Lớp phủ tối */
+.wedding-timeline .timeline-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+
+    background: rgba(0, 0, 0, 0.12);
+}
+
+/* Đảm bảo nội dung nằm trên ảnh */
+.wedding-timeline .timeline-heading,
+.wedding-timeline .timeline-track,
+.wedding-timeline .timeline-footer {
+    position: relative;
+    z-index: 2;
+}
+
+/* Nếu HTML đang có ảnh riêng bên trong Timeline thì ẩn ảnh đó */
+.wedding-timeline .timeline-photo,
+.wedding-timeline .timeline-image {
+    display: none !important;
+}
+
+/* Điện thoại */
+@media (max-width: 480px) {
+    .wedding-timeline {
+        min-height: 850px;
+        background-position: center center;
+        background-size: cover;
+    }
+}
 
 /* =========================================================
    LỊCH CƯỚI + LỜI MỜI
@@ -1849,7 +2049,7 @@ section h2 {
 }
 
 
-#mainContent > section:not(.hero):not(.timeline-section):not(.thankyou-section) {
+#mainContent > section:not(.hero):not(.wedding-timeline):not(.thankyou-section) {
     background-image: url("../images/nencuoi.png") !important;
     background-position: center center;
     background-size: cover;
