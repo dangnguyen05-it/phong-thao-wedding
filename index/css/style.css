@@ -1343,17 +1343,20 @@ section h2 {
    5. ĐƯỜNG KẺ DỌC
 ========================================================= */
 
+/* =========================================================
+   5. ĐƯỜNG KẺ DỌC
+========================================================= */
+
 .wedding-timeline .timeline-line {
 
     position: absolute;
 
     left: var(--line-left);
 
-    top: calc(var(--event-spacing) / 2);
-    top:25px;
+    top: calc(var(--events-top) + var(--event-spacing) / 2);
 
     width: 1px;
-    height: var(--line-height);
+    height: var(--event-spacing);
 
     background: rgba(255, 255, 255, 0.9);
 
