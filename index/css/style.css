@@ -1178,337 +1178,402 @@ section h2 {
 
 
 /* =========================================================
-   WEDDING TIMELINE - JMII STYLE
-   PHONG & THẢO
+   WEDDING TIMELINE - PHONG & THẢO
+   BỐ CỤC JMII
+========================================================= */
+
+
+/* =========================================================
+   1. KHU VỰC TÙY CHỈNH
 ========================================================= */
 
 .wedding-timeline {
-    position: relative;
-    width: 100%;
-    min-height: 760px;
-    padding: 45px 20px 35px;
 
-    background: #080706;
-    color: #fff;
+    /* KÍCH THƯỚC SECTION */
+    --section-height: 850px;
 
-    overflow: hidden;
-}
+    /* TIÊU ĐỀ */
+    --heading-top: 25px;
+    --heading-size: 40px;
 
-/* TIÊU ĐỀ */
+    /* CỤM SỰ KIỆN */
+    --events-top: 525px;
 
-/* TIÊU ĐỀ TIMELINE CĂN GIỮA */
-.timeline-heading {
-    position: relative;
-    z-index: 2;
+    /* KHOẢNG CÁCH HAI SỰ KIỆN */
+    --event-spacing: 125px;
 
-    width: 100%;
-    margin: 0 auto 35px;
-    padding: 0;
+    /* VỊ TRÍ ICON */
+    --icon-left: 5%;
+    --icon-size: 55px;
 
-    text-align: center;
-}
+    /* VỊ TRÍ ĐƯỜNG KẺ VÀ CHẤM */
+    --line-left: 18%;
+    --line-height: 200px;
 
-.timeline-heading h2 {
-    font-family: Georgia, serif;
-    font-size: 40px;
-    font-weight: 500;
-    font-style: italic;
-    color: #fff;
-    margin: 0;
-}
+    /* VỊ TRÍ NỘI DUNG */
+    --info-left: 18%;
+    --info-width: 36%;
+    --info-gap: 18px;
 
-/* KHU VỰC ẢNH VÀ SỰ KIỆN */
+    /* CỠ CHỮ */
+    --time-size: 20px;
+    --event-name-size: 16px;
 
-.timeline-layout {
-    position: relative;
+    /* ĐỘ TỐI ẢNH */
+    --overlay-dark: 0.58;
 
-    display: grid;
-    grid-template-columns: 48% 52%;
 
-    width: 100%;
-    height: 590px;
-}
+    /* CẤU TRÚC SECTION */
 
-/* ẢNH CÔ DÂU CHÚ RỂ */
-
-.timeline-photo {
     position: relative;
 
     width: 100%;
-    height: 100%;
-
-    overflow: hidden;
-}
-
-.timeline-photo img {
-    display: block;
-
-    width: 100%;
-    height: 100%;
-
-    object-fit: cover;
-    object-position: center;
-
-    filter: brightness(0.58);
-}
-
-/* LỚP TỐI TRÊN ẢNH */
-
-.timeline-photo::after {
-    content: "";
-
-    position: absolute;
-    inset: 0;
-
-    background: linear-gradient(
-        to right,
-        rgba(0, 0, 0, 0.05),
-        rgba(0, 0, 0, 0.35)
-    );
-}
-
-/* KHU VỰC SỰ KIỆN */
-
-.timeline-events {
-    position: relative;
-    height: 100%;
-
-    display: flex;
-    flex-direction: column;
-
-    padding-top: 320px;
-}
-
-/* ĐƯỜNG KẺ DỌC */
-
-.timeline-line {
-    position: absolute;
-
-    left: 31%;
-    top: 390px;
-
-    width: 1px;
-    height: 185px;
-
-    background: rgba(255, 255, 255, 0.9);
-}
-
-/* TỪNG SỰ KIỆN */
-
-.timeline-event {
-    position: relative;
-
-    display: grid;
-    grid-template-columns: 31% 10px 1fr;
-
-    align-items: center;
-
-    width: 100%;
-    min-height: 115px;
-}
-
-/* VỊ TRÍ SỰ KIỆN */
-
-.event-one {
-    margin-top: 55px;
-}
-
-.event-two {
-    margin-top: 0;
-}
-
-/* BIỂU TƯỢNG */
-
-/* =========================================================
-   TIMELINE - LÀM ICON ĐẬM NÉT HƠN
-========================================================= */
-
-.timeline-icon {
-    color: #fff;
-    opacity: 1;
-    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.45));
-}
-
-.timeline-icon svg {
-    width: 55px;
-    height: 55px;
-    stroke: #fff;
-    stroke-width: 2.2px;
-    fill: none;
-}
-
-.timeline-icon svg path,
-.timeline-icon svg line,
-.timeline-icon svg circle,
-.timeline-icon svg rect,
-.timeline-icon svg polyline,
-.timeline-icon svg polygon {
-    stroke-width: 2.2px !important;
-    stroke: #fff;
-}
-
-/* CHẤM TRÊN ĐƯỜNG */
-
-.timeline-dot {
-    position: relative;
-    z-index: 2;
-
-    width: 9px;
-    height: 9px;
-
-    border-radius: 50%;
-    background: #fff;
-
-    margin-left: -4px;
-}
-
-/* THÔNG TIN SỰ KIỆN */
-
-.timeline-info {
-    padding-left: 18px;
-    color: #fff;
-}
-
-.timeline-info h3 {
-    font-family: Georgia, serif;
-    font-size: 20px;
-    font-weight: normal;
-
-    margin: 0 0 5px;
-    color: #fff;
-}
-
-.timeline-info h4 {
-    font-family: Georgia, serif;
-    font-size: 16px;
-    font-weight: normal;
-    line-height: 1.45;
+    height: var(--section-height);
+    min-height: var(--section-height);
 
     margin: 0;
-    color: #fff;
-}
-
-/* =========================================================
-   RESPONSIVE
-========================================================= */
-
-@media (max-width: 380px) {
-
-    .wedding-timeline {
-        min-height: 700px;
-        padding: 40px 15px 30px;
-    }
-
- .timeline-heading {
-    width: 100%;
-    margin: 0 auto 25px;
     padding: 0;
-    text-align: center;
-}
 
-    .timeline-heading h2 {
-        font-size: 36px;
-    }
-
-    .timeline-layout {
-        grid-template-columns: 45% 55%;
-        height: 540px;
-    }
-
-    .timeline-photo img {
-        object-position: center;
-    }
-
-    .timeline-line {
-        left: 29%;
-        top: 390px;
-        height: 175px;
-    }
-
-    .timeline-event {
-        grid-template-columns: 29% 10px 1fr;
-        min-height: 105px;
-    }
-
-    .event-one {
-        margin-top: 50px;
-    }
-
-    .timeline-icon {
-        width: 43px;
-        height: 43px;
-    }
-
-    .timeline-info {
-        padding-left: 12px;
-    }
-
-    .timeline-info h3 {
-        font-size: 17px;
-    }
-
-    .timeline-info h4 {
-        font-size: 12px;
-    }
-}
-/* =========================================================
-   TIMELINE - ẢNH PHỦ TOÀN BỘ SECTION
-========================================================= */
-
-.wedding-timeline {
-    position: relative;
-    width: 100%;
-    min-height: 850px;
-    padding: 55px 18px 40px;
-
+    box-sizing: border-box;
     overflow: hidden;
 
-    /* Ảnh cô dâu chú rể phủ toàn bộ Timeline */
     background:
         linear-gradient(
-            rgba(10, 8, 8, 0.58),
+            rgba(10, 8, 8, var(--overlay-dark)),
             rgba(10, 8, 8, 0.68)
         ),
-        url("../images/Đại diện.JPG");
+        url("../images/timeline.JPG");
 
     background-size: cover;
     background-position: center center;
     background-repeat: no-repeat;
 
-    color: #fff8ed;
+    color: #fff;
 }
 
-/* Lớp phủ tối */
-.wedding-timeline .timeline-overlay {
+
+/* =========================================================
+   2. TIÊU ĐỀ TIMELINE
+========================================================= */
+
+.wedding-timeline .timeline-heading {
+
     position: absolute;
+
+    top: var(--heading-top);
+    left: 0;
+
+    width: 100%;
+
+    margin: 0;
+    padding: 0;
+
+    text-align: center;
+
+    z-index: 5;
+}
+
+.wedding-timeline .timeline-heading h2 {
+
+    font-family: Georgia, serif;
+    font-size: var(--heading-size);
+
+    font-weight: 500;
+    font-style: italic;
+
+    line-height: 1.2;
+
+    color: #fff;
+
+    margin: 0;
+}
+
+
+/* =========================================================
+   3. KHU VỰC TIMELINE
+========================================================= */
+
+.wedding-timeline .timeline-layout {
+
+    position: absolute;
+
     inset: 0;
-    z-index: 0;
 
-    background: rgba(0, 0, 0, 0.12);
+    width: 100%;
+    height: 100%;
+
+    margin: 0;
+    padding: 0;
 }
 
-/* Đảm bảo nội dung nằm trên ảnh */
-.wedding-timeline .timeline-heading,
-.wedding-timeline .timeline-track,
-.wedding-timeline .timeline-footer {
-    position: relative;
-    z-index: 2;
-}
 
-/* Nếu HTML đang có ảnh riêng bên trong Timeline thì ẩn ảnh đó */
+/* ẨN ẢNH RIÊNG */
+
 .wedding-timeline .timeline-photo,
 .wedding-timeline .timeline-image {
+
     display: none !important;
 }
 
-/* Điện thoại */
-@media (max-width: 480px) {
-    .wedding-timeline {
-        min-height: 850px;
-        background-position: center center;
-        background-size: cover;
-    }
+
+/* =========================================================
+   4. CỤM SỰ KIỆN
+========================================================= */
+
+.wedding-timeline .timeline-events {
+
+    position: absolute;
+
+    top: var(--events-top);
+    left: 0;
+
+    width: 100%;
+    height: auto;
+
+    margin: 0;
+    padding: 0;
+
+    display: block;
+
+    z-index: 3;
 }
+
+
+/* =========================================================
+   5. ĐƯỜNG KẺ DỌC
+========================================================= */
+
+.wedding-timeline .timeline-line {
+
+    position: absolute;
+
+    left: var(--line-left);
+
+    top: calc(var(--event-spacing) / 2);
+    top:25px;
+
+    width: 1px;
+    height: var(--line-height);
+
+    background: rgba(255, 255, 255, 0.9);
+
+    z-index: 1;
+}
+
+
+/* =========================================================
+   6. TỪNG SỰ KIỆN
+========================================================= */
+
+.wedding-timeline .timeline-event {
+
+    position: relative;
+
+    display: block;
+
+    width: 100%;
+    height: var(--event-spacing);
+    min-height: var(--event-spacing);
+
+    margin: 0;
+    padding: 0;
+
+    box-sizing: border-box;
+}
+
+
+/* =========================================================
+   7. ICON
+========================================================= */
+
+.wedding-timeline .timeline-icon {
+
+    position: absolute;
+
+    left: var(--icon-left);
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    width: var(--icon-size);
+    height: var(--icon-size);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #fff;
+
+    filter: drop-shadow(0 1px 2px rgba(0,0,0,.45));
+
+    z-index: 2;
+}
+
+.wedding-timeline .timeline-icon svg {
+
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    fill: none;
+    stroke: #fff;
+    stroke-width: 2.2px;
+}
+
+.wedding-timeline .timeline-icon svg path,
+.wedding-timeline .timeline-icon svg line,
+.wedding-timeline .timeline-icon svg circle,
+.wedding-timeline .timeline-icon svg rect,
+.wedding-timeline .timeline-icon svg polyline,
+.wedding-timeline .timeline-icon svg polygon {
+
+    stroke: #fff;
+    stroke-width: 2.2px;
+}
+
+
+/* =========================================================
+   8. CHẤM TRÒN
+========================================================= */
+
+.wedding-timeline .timeline-dot {
+
+    position: absolute;
+
+    left: var(--line-left);
+    top: 50%;
+
+    transform: translate(-50%, -50%);
+
+    display: block;
+
+    width: 9px;
+    height: 9px;
+
+    border-radius: 50%;
+
+    background: #fff;
+
+    z-index: 3;
+}
+
+
+/* =========================================================
+   9. NỘI DUNG SỰ KIỆN
+========================================================= */
+
+.wedding-timeline .timeline-info {
+
+    position: absolute;
+
+    left: var(--info-left);
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    width: var(--info-width);
+
+    padding-left: var(--info-gap);
+
+    box-sizing: border-box;
+
+    color: #fff;
+    text-align: center;
+}
+
+.wedding-timeline .timeline-info h3 {
+
+    font-family: Georgia, serif;
+
+    font-size: var(--time-size);
+    font-weight: normal;
+
+    line-height: 1.2;
+
+    margin: 0 0 5px;
+
+    color: #fff;
+}
+
+.wedding-timeline .timeline-info h4 {
+
+    font-family: Georgia, serif;
+
+    font-size: var(--event-name-size);
+    font-weight: normal;
+
+    line-height: 1.45;
+
+    margin: 0;
+
+    color: #fff;
+}
+
+
+/* =========================================================
+   10. ĐIỆN THOẠI
+========================================================= */
+
+@media (max-width: 480px) {
+
+    .wedding-timeline {
+
+        --section-height: 850px;
+
+        --heading-top: 25px;
+        --heading-size: 36px;
+
+        --events-top: 525px;
+
+        --event-spacing: 115px;
+
+        --icon-left: 5%;
+        --icon-size: 45px;
+
+        --line-left: 18%;
+        --line-height: 115px;
+
+        --info-left: 18%;
+        --info-width: 36%;
+        --info-gap: 12px;
+
+        --time-size: 18px;
+        --event-name-size: 14px;
+    }
+
+}
+
+
+/* =========================================================
+   11. ĐIỆN THOẠI RẤT NHỎ
+========================================================= */
+
+@media (max-width: 380px) {
+
+    .wedding-timeline {
+
+        --heading-size: 34px;
+
+        --events-top: 525px;
+
+        --event-spacing: 110px;
+
+        --icon-size: 40px;
+
+        --line-left: 18%;
+        --line-height: 110px;
+
+        --info-left: 18%;
+        --info-width: 40%;
+
+        --time-size: 17px;
+        --event-name-size: 12px;
+    }
+
+}
+
+
 
 /* =========================================================
    LỊCH CƯỚI + LỜI MỜI
