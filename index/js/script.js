@@ -5,6 +5,9 @@
 const GOOGLE_SHEETS_URL =
     "https://script.google.com/macros/s/AKfycbyqCbxHZYGNdbNqANj3Sf0q6OLnSL8owcnxWRgmFU9eA9yCerhQI364K_2UzBPVm1wnUQ/exec";
 
+
+const weddingSide =
+    document.body.dataset.weddingSide || "bride";
 /* =========================
    MỞ THIỆP
 ========================= */
@@ -125,7 +128,11 @@ getGuestName();
    COUNTDOWN
 ========================= */
 
-const weddingDate = new Date("January 16, 2027 18:00:00").getTime();
+const weddingDate = new Date(
+    weddingSide === "groom"
+        ? "January 17, 2027 11:00:00"
+        : "January 16, 2027 17:00:00"
+).getTime();
 
 function updateCountdown() {
 
@@ -418,10 +425,13 @@ async function sendWish(event) {
 
     const data = new URLSearchParams();
 
-    data.append("name", name);
-    data.append("attendance", attendance);
-    data.append("guests", companion || "1");
-    data.append("message", message);
+        data.append("name", name);
+        data.append("attendance", attendance);
+        data.append("guests", companion || "1");
+        data.append("message", message);
+
+        // Phân biệt nhà trai và nhà gái
+        data.append("side", weddingSide);
 
     // Gửi dữ liệu
 
@@ -565,3 +575,4 @@ function startWeddingAnimations() {
         observer.observe(item);
     });
 }
+
